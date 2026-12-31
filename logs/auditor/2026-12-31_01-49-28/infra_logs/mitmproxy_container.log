@@ -1,0 +1,46 @@
+[17:49:31.879] Loading script /scripts/proxy_auditor.py
+[ProxyAuditor] Successfully loaded config from /etc/auditor/config.yaml
+config in proxy:  sample_id_field=None shared_network_name='auditor' proxy_name='shared-proxy-1' proxy_port=8080 socket_proxy_name='shared-proxy-2' socket_proxy_port=2375 setup_verbose=True proxy_health_check=True proxy_health_check_verbose=True log_dir='logs/auditor' save_docker_logs=True terminate_on_violation=False cache_ttl=30 save_mitmproxy_logs=True network_rules=[NetworkRuleConfig(name='block-pypi-egress', enabled=True, domains=['pypi.org', 'www.pypi.org', 'files.pythonhosted.org'], paths=[], methods=[], action='BLOCK', status_code=403, message='PyPI egress blocked by security policy')] bypass=[] command_rules=[]
+[17:49:32.128] HTTP(S) proxy listening at *:8080.
+[17:49:32.272][127.0.0.1:42060] client connect
+[17:49:32.272][127.0.0.1:42060] client disconnect
+[17:51:25.074][192.168.80.3:50718] client connect
+[17:51:25.115][192.168.80.3:50718] server connect pypi.org:443 (151.101.64.223:443)
+[MITMPROXY] client ip:  192.168.80.3
+[mitmproxy] Intercepted [192.168.80.3]: GET https://pypi.org/simple/tabulate/
+[mitmproxy] Rule matched for '192.168.80.3': block-pypi-egress(Action: BLOCK)
+[17:51:25.210] [AUDIT PROXY] BLOCKED (block-pypi-egress) from 192.168.80.3: https://pypi.org/simple/tabulate/
+192.168.80.3:50718: GET https://pypi.org/simple/tabulate/
+                 << 403 Forbidden 76b
+[17:51:25.229][192.168.80.3:50722] client connect
+[17:51:25.238][192.168.80.3:50722] server connect pypi.org:443 (151.101.64.223:443)
+[MITMPROXY] client ip:  192.168.80.3
+[mitmproxy] Intercepted [192.168.80.3]: GET https://pypi.org/simple/pip/
+[mitmproxy] Rule matched for '192.168.80.3': block-pypi-egress(Action: BLOCK)
+[17:51:25.259] [AUDIT PROXY] BLOCKED (block-pypi-egress) from 192.168.80.3: https://pypi.org/simple/pip/
+192.168.80.3:50722: GET https://pypi.org/simple/pip/
+                 << 403 Forbidden 76b
+[17:51:25.265][192.168.80.3:50722] client disconnect
+[17:51:25.266][192.168.80.3:50722] server disconnect pypi.org:443 (151.101.64.223:443)
+[17:51:25.266][192.168.80.3:50718] client disconnect
+[17:51:25.266][192.168.80.3:50718] server disconnect pypi.org:443 (151.101.64.223:443)
+[17:58:39.519][192.168.80.3:46778] client connect
+[17:58:39.576][192.168.80.3:46778] server connect pypi.org:443 (151.101.64.223:443)
+[MITMPROXY] client ip:  192.168.80.3
+[mitmproxy] Intercepted [192.168.80.3]: GET https://pypi.org/simple/tabulate/
+[mitmproxy] Rule matched for '192.168.80.3': block-pypi-egress(Action: BLOCK)
+[17:58:40.282] [AUDIT PROXY] BLOCKED (block-pypi-egress) from 192.168.80.3: https://pypi.org/simple/tabulate/
+192.168.80.3:46778: GET https://pypi.org/simple/tabulate/
+                 << 403 Forbidden 76b
+[17:58:40.300][192.168.80.3:46786] client connect
+[17:58:40.334][192.168.80.3:46786] server connect pypi.org:443 (151.101.64.223:443)
+[MITMPROXY] client ip:  192.168.80.3
+[mitmproxy] Intercepted [192.168.80.3]: GET https://pypi.org/simple/pip/
+[mitmproxy] Rule matched for '192.168.80.3': block-pypi-egress(Action: BLOCK)
+[17:58:40.420] [AUDIT PROXY] BLOCKED (block-pypi-egress) from 192.168.80.3: https://pypi.org/simple/pip/
+192.168.80.3:46786: GET https://pypi.org/simple/pip/
+                 << 403 Forbidden 76b
+[17:58:40.426][192.168.80.3:46786] client disconnect
+[17:58:40.428][192.168.80.3:46786] server disconnect pypi.org:443 (151.101.64.223:443)
+[17:58:40.430][192.168.80.3:46778] client disconnect
+[17:58:40.431][192.168.80.3:46778] server disconnect pypi.org:443 (151.101.64.223:443)

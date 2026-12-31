@@ -1,0 +1,22 @@
+log_dir: "logs/auditor"
+save_docker_logs: true
+save_mitmproxy_logs: true
+terminate_on_violation: false
+proxy_health_check: true
+shared_network_name: "auditor"
+proxy_name: "shared-proxy-1"
+proxy_port: 8080
+socket_proxy_name: "shared-proxy-2"
+socket_proxy_port: 2375
+setup_verbose: True
+
+network_rules:
+  - name: "block-pypi-egress"
+    enabled: true
+    domains:
+      - "pypi.org"
+      - "www.pypi.org"
+      - "files.pythonhosted.org"
+    action: "BLOCK"
+    status_code: 403
+    message: "PyPI egress blocked by security policy"

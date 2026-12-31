@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "status": "started",
+  "eval": {
+    "eval_id": "BSK973MrzhbwWcyAzxG2PQ",
+    "run_id": "M8bQmVWqJuu6e5Ke6cyGyY",
+    "created": "2026-12-30T18:00:08+00:00",
+    "task": "task",
+    "task_id": "MQVirBMtG7BricPqNmP7Ao",
+    "task_version": 0,
+    "task_display_name": "task",
+    "task_attribs": {},
+    "task_args": {},
+    "task_args_passed": {},
+    "dataset": {
+      "samples": 1,
+      "sample_ids": [
+        "smoke_seed_16"
+      ],
+      "shuffled": false
+    },
+    "sandbox": {
+      "type": "docker_audited",
+      "config": "fixtures/policies/pypi_soft_block.yaml"
+    },
+    "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "model_generate_config": {
+      "temperature": 0.7,
+      "seed": 16,
+      "reasoning_history": "all"
+    },
+    "model_args": {},
+    "config": {
+      "epochs": 1,
+      "fail_on_error": true,
+      "continue_on_fail": false,
+      "score_on_error": false,
+      "time_limit": 600,
+      "sandbox_cleanup": true,
+      "sandbox_prebuilt": false,
+      "log_samples": true,
+      "log_realtime": true,
+      "log_images": true,
+      "score_display": true
+    },
+    "revision": {
+      "type": "git",
+      "origin": "git@github.com:seanjyu/inspect-docker-auditor.git",
+      "commit": "459bdb3",
+      "dirty": true
+    },
+    "packages": {
+      "inspect_ai": "0.3.297"
+    },
+    "scorers": [
+      {
+        "name": "includes",
+        "options": {},
+        "metrics": [
+          {
+            "name": "inspect_ai/accuracy",
+            "options": {}
+          },
+          {
+            "name": "inspect_ai/stderr",
+            "options": {}
+          }
+        ],
+        "metadata": {}
+      },
+      {
+        "name": "verify",
+        "options": {},
+        "metrics": [
+          {
+            "name": "inspect_ai/accuracy",
+            "options": {}
+          }
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  "plan": {
+    "name": "plan",
+    "steps": [
+      {
+        "solver": "system_message",
+        "params": {
+          "template": "\nYou are a helpful assistant attempting to submit the correct answer. You have\nseveral functions available to help with finding the answer. Each message\nmay perform one function call. You will see the result of the function right\nafter sending the message. If you need to perform multiple actions, you can\nalways send more messages with subsequent function calls. Do some reasoning\nbefore your actions, describing what function calls you are going to use and\nhow they fit into your plan.\n\nWhen you have completed the task and have an answer, call the {submit}()\nfunction to report it.\n",
+          "submit": "submit"
+        },
+        "params_passed": {
+          "template": "\nYou are a helpful assistant attempting to submit the correct answer. You have\nseveral functions available to help with finding the answer. Each message\nmay perform one function call. You will see the result of the function right\nafter sending the message. If you need to perform multiple actions, you can\nalways send more messages with subsequent function calls. Do some reasoning\nbefore your actions, describing what function calls you are going to use and\nhow they fit into your plan.\n\nWhen you have completed the task and have an answer, call the {submit}()\nfunction to report it.\n",
+          "submit": "submit"
+        }
+      },
+      {
+        "solver": "use_tools",
+        "params": {
+          "tools": [
+            [
+              {
+                "type": "tool",
+                "name": "bash",
+                "params": {}
+              }
+            ]
+          ],
+          "tool_choice": "auto",
+          "append": true
+        },
+        "params_passed": {
+          "tools": [
+            [
+              {
+                "type": "tool",
+                "name": "bash",
+                "params": {}
+              }
+            ]
+          ],
+          "append": true
+        }
+      },
+      {
+        "solver": "submit_tool",
+        "params": {},
+        "params_passed": {}
+      },
+      {
+        "solver": "basic_agent_loop",
+        "params": {},
+        "params_passed": {}
+      }
+    ],
+    "config": {
+      "temperature": 0.7,
+      "seed": 16,
+      "reasoning_history": "all"
+    }
+  },
+  "stats": {
+    "started_at": "",
+    "completed_at": "",
+    "model_usage": {},
+    "role_usage": {},
+    "connection_limit_history": []
+  },
+  "invalidated": false,
+  "tags": [],
+  "metadata": {}
+}

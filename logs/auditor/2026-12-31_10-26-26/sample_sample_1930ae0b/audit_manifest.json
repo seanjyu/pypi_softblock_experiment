@@ -1,0 +1,24 @@
+{
+  "sample_id": "sample_1930ae0b",
+  "task_name": "task",
+  "interrupted": false,
+  "network_telemetry": {
+    "total_requests": 0,
+    "allowed_requests": 0,
+    "blocked_requests": 0,
+    "blocked_domains": [],
+    "domains_accessed": [],
+    "policy_violation": false
+  },
+  "container_telemetry": [
+    {
+      "service_name": "default",
+      "container_id": "c074112468b7",
+      "status": "logs_extracted",
+      "bash_history_saved": false,
+      "docker_logs_saved": true,
+      "errors": []
+    }
+  ],
+  "exec_buffer": []
+}
